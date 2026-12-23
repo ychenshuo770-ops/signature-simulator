@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>簽名模擬器小遊戲</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game">
+    <video id="scene" muted autoplay loop playsinline preload="metadata">
+      <source src="signature-game.mp4" type="video/mp4">
+    </video>
+    <div class="sceneOverlay"></div>
+
+    <header class="gameHeader">
+      <button id="pauseButton" type="button" aria-label="暫停或播放">Ⅱ</button>
+      <div class="progress" aria-label="遊戲進度">
+        <span id="roundLabel">第 1 題</span>
+        <div class="dots" id="dots"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <button id="soundButton" type="button" aria-label="關閉音效">♪</button>
+    </header>
+
+    <section class="prompt" id="prompt">
+      <span>請幫他簽名</span>
+      <strong id="targetName">小白</strong>
+    </section>
+
+    <div class="board">
+      <canvas id="signatureCanvas" aria-label="簽名板"></canvas>
+      <span class="boardHint" id="boardHint">在這裡簽名</span>
+    </div>
+
+    <button id="clearButton" class="clearButton" type="button">清除</button>
+    <button id="nextButton" class="nextButton" type="button" disabled>完成簽名</button>
+
+    <div class="complete" id="complete" hidden>
+      <div>
+        <span>簽名完成！</span>
+        <strong id="completeName">小白很高興</strong>
+        <button id="againButton" type="button">再玩一次</button>
+      </div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
